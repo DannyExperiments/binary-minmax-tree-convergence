@@ -1,0 +1,1 @@
+3,000 rational flux checks and exact weighted enumeration for rounds 1–3 passed.

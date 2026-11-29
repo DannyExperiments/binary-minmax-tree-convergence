@@ -1,0 +1,79 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hmargin=1in,top=.85in,bottom=.85in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathcal E}
+\title[The noisy binary-tree game]{Convergence in law for the noisy binary-tree min--max game}
+\date{29 November 2026}
+\begin{document}
+\begin{abstract}
+On a binary tree with independent uniform edge signs, two players alternately maximize and minimize the path sum over an even number of moves. We prove that the zero-terminal game values converge in distribution, answering Problem 6.1 of Angel, Ray and Spinka. A lattice energy makes the successive distribution functions asymptotically stationary. A flux identity characterizes every fixed distribution by the known scalar recurrence. Moving upper and lower barriers prevent an orbit from wandering along the resulting curve of fixed profiles.
+\end{abstract}
+\maketitle
+\section{Game and recurrence}
+Starting at the root, two players see the complete collection of signs. Each chooses a child on their turn. Write $V_n$ for the optimal signed sum after $2n$ moves, with the maximizer moving first and zero terminal payoffs.
+\begin{theorem}
+The laws of $V_n$ converge weakly. Every real-valued fixed distribution function of the two-level binary update satisfies
+\[
+ F(t+2)=h(F(t)),\qquad h(s)=2\sqrt{s}-s.
+\]
+Conversely, each distribution function satisfying this recurrence is fixed.
+\end{theorem}
+Angel, Ray and Spinka give uniform tail bounds and exhibit this family of stationary solutions \cite[Thms.~1.1 and 1.4]{angel}. Their Problems 6.1 and 6.2 ask about convergence and necessity, respectively. We use their tail theorem as an input.
+
+Set $x^n_i=\Pr(V_n\le 2i)$ for $i\in\Z$. Write $(Kx)_i=(x_{i-1}+x_i)/2$, $(K^*y)_i=(y_i+y_{i+1})/2$, and $M(s)=1-(1-s)^2$. A single uniform sign averages adjacent thresholds. The minimum of two independent branches has distribution function $M$ of that mean; taking the maximum gives the square of the next mean. Consequently
+\[
+ x^0_i=\mathbf 1_{i\ge0},\qquad y^n=M(Kx^n),\qquad x^{n+1}=T x^n=(K^*y^n)^2 .
+\]
+Here $y_i$ uses threshold $2i-1$ and scalar functions act coordinatewise. As a check, the one-round masses at $-2,0,2$ are $9/64,40/64,15/64$.
+
+\section{Energy descent and compactness}
+The tails of $x^n$ about 0 on the left and 1 on the right admit summable bounds independent of $n$ by \cite[Thm.~1.1]{angel}. The formula for $y^n$ preserves summability, since $M$ is 2-Lipschitz and $K$ shifts by at most one site. Diagonal extraction on finite windows followed by these uniform bounds yields relative compactness in the supremum norm; each limit is a proper lattice CDF.
+
+Let $H(s)=2s^{3/2}/3$ and $B(s)=s+2((1-s)^{3/2}-1)/3$. Use the staggered-lattice energy
+\[
+ \E(x,y)=\sum_{i\in\Z}\big[ H(x_i)+B(y_i)-y_i(Kx)_i\big].
+\]
+This specializes the inverse-response energy of spatially coupled recursions \cite{elkhatib}. Each summand is uniformly Lipschitz on the unit cube and vanishes at either constant endpoint. The tail estimates thus give absolute convergence and a uniform lower bound, including at intermediate updates.
+
+Holding $x$ fixed, the equation $B'(y_i)=1-\sqrt{1-y_i}=(Kx)_i$ gives the unique minimizing update. Holding $y$ fixed, the equation $H'(x_i)=\sqrt{x_i}=(K^*y)_i$ gives the other. To identify the second minimizer, regroup the two adjacent interaction terms in each energy difference, justified by the summable tails. Both scalar potentials have second derivative at least $1/2$ on $(0,1)$, and strong convexity extends to the endpoints by continuity. Hence each block update decreases energy by at least one quarter of the sum of squared changes in that block. Telescoping from $(x^0,y^0)$ gives
+\[
+ \sum_{n\ge0}\|x^{n+1}-x^n\|_\infty^2<\infty .
+\]
+The update $T$ is uniformly Lipschitz on the cube by its finite stencil. Along any convergent subsequence, the next iterate has the same limit, so every cluster point is fixed.
+
+\section{The stationary flux}
+Put $J_i(x)=((x_{i-1}+x_i)/2)^2-x_{i-1}$. The two half-steps read $y_i=x_i-J_i(x)$ and $(Tx)_i=y_i+J_{i+1}(y)$. With $c_i=(x_i+x_{i+1}+y_i+y_{i+1})/4$, subtraction of squares gives
+\begin{equation}
+ (Tx)_i-x_i=(1-c_i)J_{i+1}(x)-c_iJ_i(x).\label{flux}
+\end{equation}
+If a fixed profile has $x_i=0$ or 1, the square of the mean forces $y_i,y_{i+1}$ to equal that endpoint, and the first half-step then forces the neighboring $x$ entries to equal it. Propagating would contradict the two different tail limits. Hence $0<c_i<1$ and $c_i\to1$ to the right. In a fixed profile a nonzero flux propagates with ratio $c_i/(1-c_i)$, eventually at least 2. Since $J_i$ is bounded, it must vanish everywhere. Thus $x_{i+1}=h(x_i)$, and conversely this recurrence gives zero flux and fixedness by \eqref{flux}.
+
+Writing $p_i(t)=h^i(t)$, $0<t<1$, and using $h^{-1}(s)=(1-\sqrt{1-s})^2$ for negative powers, we obtain exactly the proper fixed profiles. The argument also applies along each coset of $2\Z$ for a fixed real CDF. Each coset has the requisite tail limits and evolves by the identical two-level stencil, proving the assertion for all real thresholds.
+
+\section{Stability along the curve of fixed profiles}
+Choose any cluster point $p(t_0)$ and a compact interval $I\subset(0,1)$ containing $t_0$ in its interior. Profiles approach both tail endpoints uniformly for $t\in I$ by comparison with the endpoint profiles. Thus $p:I\to\ell^\infty$ is continuous, by finite-window approximation. At each fixed site $p_i'(t)>0$ by the formulas for $h$ and its inverse.
+
+The update is a common increasing polynomial of its three input coordinates on the unit cube (increasing here allows equality). At $p(t)$ its derivative is $D_aK^*D_bK$, where $D$ denotes diagonal multiplication, $a_i=2\sqrt{p_i}$ and $b_i=2\sqrt{1-p_i}$. Indeed, both half-steps fix this profile on their respective lattices. The sum of the three nonnegative derivatives in row $i$ is $a_i(b_i+b_{i+1})/2$. This tends uniformly to zero in either tail. Choose $R$ so the sum is at most $1/4$ for $|i|>R$. Uniform continuity of the stencil gradient on the cube gives $e_0>0$ so that the row sum remains at most $q=1/2$ within supremum distance $e_0$ of any such tail triple. Everywhere the row sum is at most 4, since each half-step is 2-Lipschitz. Set
+\[
+ m=\min_{|i|\le R,,t\in I}p'_i(t)>0,\qquad D=4/m .
+\]
+For $0\le e\le e_0$ put $U_i(t,e)=\min(1,p_i(t)+e)$ and $B_i(t,e)=\max(0,p_i(t)-e)$. Whenever $t\pm De\in I$, coordinatewise
+\[
+ TU(t,e)\le U(t+De,qe),\qquad TB(t,e)\ge B(t-De,qe).
+\]
+Indeed in the tails the segment from the profile to the clipped triple remains in the cube and the derivative bound gives change at most $qe$. The parameter change only improves the comparison. Centrally the corresponding change is at most $4e$, which the parameter displacement absorbs by the lower bound $m$. Outputs already lie in the unit cube, justifying both clippings.
+
+If an iterate is within $e$ of $p(t_0)$, take $e\le e_0$ sufficiently small that $D e/(1-q)$ is less than the distance to either endpoint of $I$. By monotonicity, after $j$ further updates its bounds are $B(t_0-s_j,q^je)$ and $U(t_0+s_j,q^je)$, with $s_j=De(1-q^j)/(1-q)$. The supremum distance to $p(t_0)$ at every subsequent time is at most $e$ plus the larger of the two profile changes at displacement $\pm De/(1-q)$. This tends to zero with $e$ by continuity. A subsequence enters arbitrarily small such balls. The whole orbit converges to $p(t_0)$, giving weak convergence on the even lattice.\hfill$\square$
+
+\section*{Scope and verification}
+The argument leaves the actual parameter $t_0$ of the zero-terminal limit unspecified. The conclusion concerns convergence in law. Exact finite-depth replays corroborate the recurrence; Lean verifies the rational polynomial flux identity. The analytic limiting argument is supplied above. AI-assisted research under human direction. Internally reviewed, not peer reviewed.
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}
